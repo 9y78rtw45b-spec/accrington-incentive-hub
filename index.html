@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screwfix Accrington — Incentive Hub</title>
+<style>
+  :root{
+    --blue:#00539f; --blue-dark:#003a70; --blue-deep:#062a52;
+    --yellow:#ffd200; --ink:#14202e; --muted:#5b6b7c;
+    --bg:#eef3f9; --card:#ffffff; --line:#d8e2ee;
+    --good:#1a7f37; --bad:#b3261e; --radius:14px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{background:linear-gradient(120deg,var(--blue-deep),var(--blue));color:#fff;padding:14px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  header .logo{font-weight:900;font-style:italic;font-size:26px;letter-spacing:.5px}
+  header .logo span{color:var(--yellow)}
+  header .store{border-left:2px solid rgba(255,255,255,.35);padding-left:14px;line-height:1.15}
+  header .store b{font-size:18px}
+  header .store small{display:block;letter-spacing:2.5px;font-size:10px;color:#cfe2f5}
+  header .saved{margin-left:auto;font-size:13px;color:#cfe2f5}
+  .layout{display:flex;max-width:1180px;margin:0 auto;align-items:flex-start}
+  nav{width:210px;flex:0 0 210px;padding:18px 10px;position:sticky;top:0}
+  nav button{display:block;width:100%;text-align:left;background:none;border:0;padding:10px 14px;margin:2px 0;border-radius:10px;font-size:15px;color:var(--ink);cursor:pointer}
+  nav button:hover{background:#dde8f4}
+  nav button.active{background:var(--blue);color:#fff;font-weight:700}
+  main{flex:1;min-width:0;padding:18px}
+  h1{font-size:28px;margin:4px 0 16px}
+  h1:after{content:"";display:block;width:56px;height:4px;background:var(--yellow);border-radius:2px;margin-top:6px}
+  h2{font-size:19px;margin:0 0 10px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px}
+  .hero{background:linear-gradient(135deg,var(--blue-deep),var(--blue));color:#fff;border:0}
+  .hero .kicker{letter-spacing:2px;font-size:11px;text-transform:uppercase;color:#bcd6f2}
+  .hero h2{font-size:32px;margin:6px 0 10px;line-height:1.1}
+  .countdown{display:inline-block;border:1px solid rgba(255,255,255,.45);border-radius:10px;padding:8px 14px;margin-bottom:12px}
+  .countdown b{font-size:17px}
+  .countdown small{display:block;color:#cfe2f5}
+  .hero p{margin:8px 0;color:#e6f0fa}
+  .hero .prize{font-weight:700;color:#fff}
+  .big{font-size:40px;font-weight:900}
+  .big small{font-size:15px;font-weight:600;color:#cfe2f5}
+  .bar{height:12px;background:rgba(255,255,255,.25);border-radius:6px;overflow:hidden;margin:8px 0 4px}
+  .bar i{display:block;height:100%;background:var(--yellow);border-radius:6px;transition:width .5s}
+  .barlabels{display:flex;justify-content:space-between;font-size:13px;color:#cfe2f5}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+  .stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:12px}
+  .stat small{display:block;color:#cfe2f5}
+  .stat b{font-size:26px}
+  .btn{background:var(--blue);color:#fff;border:0;border-radius:9px;padding:10px 18px;font-size:15px;font-weight:700;cursor:pointer}
+  .btn:hover{background:var(--blue-dark)}
+  .btn.secondary{background:#e7eef6;color:var(--blue-dark)}
+  .btn.danger{background:#fdecea;color:var(--bad)}
+  .btn.yellow{background:var(--yellow);color:var(--ink)}
+  .btn:disabled{opacity:.55;cursor:default}
+  label{display:block;font-weight:600;margin:12px 0 5px;font-size:14px}
+  input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font-size:15px;font-family:inherit;background:#fff}
+  textarea{min-height:140px;resize:vertical}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .row3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px}
+  table{width:100%;border-collapse:collapse}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);font-size:15px}
+  th{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.6px}
+  .medal{font-size:18px}
+  .muted{color:var(--muted)}
+  .empty{text-align:center;padding:34px 18px}
+  .empty .big-emoji{font-size:44px}
+  #banner{display:none;margin:14px 18px 0;padding:13px 16px;border-radius:10px;font-size:15px;max-width:1144px}
+  #banner.error{display:block;background:#fdecea;border:1px solid #f3b8b3;color:#7a1710}
+  #banner.ok{display:block;background:#e6f4ea;border:1px solid #a8dab5;color:#14532d}
+  .lane{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+  .lane:last-child{border-bottom:0}
+  .lane .who{width:86px;flex:0 0 86px;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .track{flex:1;position:relative;height:34px;background:linear-gradient(90deg,#eaf3e2,#f6fbec);border-radius:8px}
+  .track .finish{position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:20px}
+  .bunny{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:24px;transition:left .8s ease}
+  .lane .score{width:44px;flex:0 0 44px;text-align:right;font-weight:700}
+  .chiprow{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{background:#e7eef6;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:14px;display:flex;gap:8px;align-items:center}
+  .chip button{border:0;background:none;color:var(--bad);cursor:pointer;font-size:15px;padding:0}
+  .past{border-left:5px solid var(--yellow)}
+  footer{max-width:1180px;margin:0 auto;padding:6px 18px 26px;color:var(--muted);font-size:13px}
+  @media (max-width:760px){
+    .layout{flex-direction:column}
+    nav{width:100%;flex:none;display:flex;overflow-x:auto;padding:10px 8px 2px;position:static}
+    nav button{width:auto;white-space:nowrap;padding:8px 12px;font-size:14px}
+    main{padding:12px;width:100%}
+    .row,.row3{grid-template-columns:1fr}
+    .hero h2{font-size:26px}
+    .lane .who{width:64px;flex-basis:64px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">SCREW<span>FIX</span></div>
+  <div class="store"><b>Accrington</b><small>INCENTIVE HUB</small></div>
+  <div class="saved" id="savedNote"></div>
+</header>
+<div id="banner" role="alert"></div>
+<div class="layout">
+  <nav id="nav"></nav>
+  <main id="main"><p class="muted">Loading…</p></main>
+</div>
+<footer>Accrington Incentive Hub — sales are logged by the team. Anyone with this link can enter sales.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+"use strict";
+const SECTIONS = [
+  ["overview","Overview"],["entry","Sales entry"],["leaderboard","Leaderboard"],
+  ["history","Sales history"],["past","Past incentives"],["team","Our team"],
+  ["management","Management"],["expectations","Expectations"],["bunny","🐰 Bunny Race"]
+];
+let db = null;
+let state = { colleagues: [], incentives: [], sales: [], expectations: "" };
+let section = "overview";
+
+const $ = (s, el) => (el || document).querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const todayISO = () => { const d = new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+const fmtDate = iso => iso ? new Date(iso+"T12:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}) : "—";
+const activeIncentive = () => state.incentives.find(i => i.status === "active") || null;
+const salesFor = id => state.sales.filter(s => s.incentive_id === id);
+const totalFor = id => salesFor(id).reduce((a,s) => a + s.quantity, 0);
+const nameOf = id => (state.colleagues.find(c => c.id === id) || {}).name || "(removed)";
+
+function banner(msg, kind){
+  const b = $("#banner");
+  b.textContent = msg; b.className = kind || "";
+  if (kind === "ok") setTimeout(() => { b.className = ""; b.textContent = ""; }, 3500);
+}
+function fail(err, what){
+  console.error(err);
+  banner("Couldn't " + what + ": " + (err && err.message ? err.message : err) +
+    " — check the connection and that config.js / schema.sql are set up.", "error");
+}
+function standings(incentiveId){
+  const totals = new Map(state.colleagues.map(c => [c.id, 0]));
+  salesFor(incentiveId).forEach(s => { if (totals.has(s.colleague_id)) totals.set(s.colleague_id, totals.get(s.colleague_id) + s.quantity); });
+  return state.colleagues
+    .map(c => ({ id: c.id, name: c.name, sales: totals.get(c.id) || 0 }))
+    .sort((a,b) => b.sales - a.sales || a.name.localeCompare(b.name));
+}
+
+async function loadAll(){
+  const [col, inc, sal, set] = await Promise.all([
+    db.from("colleagues").select("*").order("created_at"),
+    db.from("incentives").select("*").order("created_at", { ascending: false }),
+    db.from("sales").select("*").order("created_at", { ascending: false }),
+    db.from("settings").select("*").eq("key", "expectations").maybeSingle()
+  ]);
+  for (const r of [col, inc, sal, set]) if (r.error) throw r.error;
+  state.colleagues = col.data || [];
+  state.incentives = inc.data || [];
+  state.sales = sal.data || [];
+  state.expectations = set.data ? set.data.value : "";
+  $("#savedNote").textContent = "✓ Live";
+}
+async function refresh(what){
+  try { await loadAll(); render(); }
+  catch (e) { fail(e, what || "load the latest data"); }
+}
+function renderNav(){
+  $("#nav").innerHTML = SECTIONS.map(([id,label]) =>
+    `<button data-sec="${id}" class="${id===section?"active":""}">${label}</button>`).join("");
+  document.querySelectorAll("#nav button").forEach(b =>
+    b.addEventListener("click", () => { section = b.dataset.sec; render(); }));
+}
+function render(){
+  renderNav();
+  const views = { overview: vOverview, entry: vEntry, leaderboard: vLeaderboard,
+    history: vHistory, past: vPast, team: vTeam, management: vManagement,
+    expectations: vExpectations, bunny: vBunny };
+  $("#main").innerHTML = views[section]();
+  bind[section] && bind[section]();
+}
+const bind = {};
+function emptyState(title){
+  return `<h1>${title}</h1><div class="card empty">
+    <div class="big-emoji">🏆</div>
+    <h2>No incentive running yet</h2>
+    <p class="muted">Set one up in Management and it will appear here for the whole team.</p>
+    <button class="btn" onclick="section='management';render()">Go to Management</button></div>`;
+}
+function colleagueOptions(selected){
+  return state.colleagues.map(c =>
+    `<option value="${c.id}" ${c.id===selected?"selected":""}>${esc(c.name)}</option>`).join("");
+}
+
+function vOverview(){
+  const inc = activeIncentive();
+  if (!inc) return emptyState("Overview");
+  const total = totalFor(inc.id);
+  const pct = inc.target > 0 ? Math.min(100, Math.round(total / inc.target * 100)) : 0;
+  const today = salesFor(inc.id).filter(s => s.sale_date === todayISO())
+    .reduce((a,s) => a + s.quantity, 0);
+  const toGo = Math.max(0, inc.target - total);
+  let countdown = "";
+  if (inc.start_date && todayISO() < inc.start_date){
+    const days = Math.ceil((new Date(inc.start_date) - new Date(todayISO())) / 86400000);
+    countdown = `<div class="countdown"><b>${days} day${days===1?"":"s"} until the incentive starts</b>
+      <small>Starts ${fmtDate(inc.start_date)} &nbsp; Ends ${fmtDate(inc.end_date)}</small></div>`;
+  } else if (inc.end_date){
+    const days = Math.ceil((new Date(inc.end_date) - new Date(todayISO())) / 86400000);
+    countdown = `<div class="countdown"><b>${days < 0 ? "Finished" : days === 0 ? "Last day!" : days + " day" + (days===1?"":"s") + " left"}</b>
+      <small>Starts ${fmtDate(inc.start_date)} &nbsp; Ends ${fmtDate(inc.end_date)}</small></div>`;
+  }
+  return `<h1>Overview</h1>
+  <div class="card hero">
+    <div class="kicker">Current incentive</div>
+    <h2>${esc(inc.title)}</h2>
+    ${countdown}
+    ${inc.description ? `<p>${esc(inc.description)}</p>` : ""}
+    ${inc.prize ? `<p class="prize">Prize: ${esc(inc.prize)}</p>` : ""}
+    <div class="big">${total} <small>of ${inc.target} sales</small></div>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <div class="barlabels"><span>Team progress</span><span>${pct}%</span></div>
+    <div class="stats">
+      <div class="stat"><small>Sales today${inc.daily_target ? " (target " + inc.daily_target + ")" : ""}</small><b>${today}</b></div>
+      <div class="stat"><small>Sales to go</small><b>${toGo}</b></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Daily sales tracker</h2>
+    <p class="muted">${today}${inc.daily_target ? " of " + inc.daily_target : ""} sold today</p>
+    <label for="quickWho">Who made the sale?</label>
+    <div class="row3">
+      <select id="quickWho">${colleagueOptions()}</select>
+      <input id="quickQty" type="number" min="1" value="1" aria-label="Quantity">
+      <button class="btn yellow" id="quickAdd">Add sale</button>
+    </div>
+  </div>`;
+}
+bind.overview = () => {
+  const btn = $("#quickAdd"); if (!btn) return;
+  btn.addEventListener("click", async () => {
+    const inc = activeIncentive(); if (!inc) return;
+    btn.disabled = true;
+    const { error } = await db.from("sales").insert({
+      incentive_id: inc.id, colleague_id: $("#quickWho").value,
+      quantity: Math.max(1, parseInt($("#quickQty").value, 10) || 1),
+      sale_date: todayISO()
+    });
+    if (error) { fail(error, "add the sale"); btn.disabled = false; return; }
+    banner("Sale added ✓", "ok"); refresh();
+  });
+};
+
+function vEntry(){
+  const inc = activeIncentive();
+  if (!inc) return emptyState("Sales entry");
+  return `<h1>Sales entry</h1><div class="card">
+    <p class="muted">Logging sales for <b>${esc(inc.title)}</b>.</p>
+    <label for="eWho">Colleague</label>
+    <select id="eWho">${colleagueOptions()}</select>
+    <div class="row">
+      <div><label for="eQty">Quantity</label><input id="eQty" type="number" min="1" value="1"></div>
+      <div><label for="eDate">Date</label><input id="eDate" type="date" value="${todayISO()}"></div>
+    </div>
+    <p style="margin-top:18px"><button class="btn" id="eAdd">Add sales</button></p>
+  </div>`;
+}
+bind.entry = () => {
+  const btn = $("#eAdd"); if (!btn) return;
+  btn.addEventListener("click", async () => {
+    const inc = activeIncentive(); if (!inc) return;
+    btn.disabled = true;
+    const { error } = await db.from("sales").insert({
+      incentive_id: inc.id, colleague_id: $("#eWho").value,
+      quantity: Math.max(1, parseInt($("#eQty").value, 10) || 1),
+      sale_date: $("#eDate").value || todayISO()
+    });
+    if (error) { fail(error, "add the sale"); btn.disabled = false; return; }
+    banner("Sale added ✓", "ok"); refresh();
+  });
+};
+
+function vLeaderboard(){
+  const inc = activeIncentive();
+  if (!inc) return emptyState("Leaderboard");
+  const medals = ["🥇","🥈","🥉"];
+  const rows = standings(inc.id).map((r,i) =>
+    `<tr><td>${i+1}</td><td>${i<3 && r.sales>0 ? `<span class="medal">${medals[i]}</span> ` : ""}${esc(r.name)}</td><td><b>${r.sales}</b></td></tr>`).join("");
+  return `<h1>Leaderboard</h1><div class="card">
+    <p class="muted">${esc(inc.title)} — ${totalFor(inc.id)} of ${inc.target} team sales</p>
+    <table><tr><th>#</th><th>Colleague</th><th>Sales</th></tr>${rows}</table></div>`;
+}
+function vHistory(){
+  const inc = activeIncentive();
+  if (!inc) return emptyState("Sales history");
+  const rows = salesFor(inc.id).map(s =>
+    `<tr><td>${fmtDate(s.sale_date)}</td><td>${esc(nameOf(s.colleague_id))}</td><td>${s.quantity}</td>
+     <td><button class="btn danger" data-del="${s.id}">Delete</button></td></tr>`).join("");
+  return `<h1>Sales history</h1><div class="card">
+    <p class="muted">${esc(inc.title)}</p>
+    ${rows ? `<table><tr><th>Date</th><th>Colleague</th><th>Qty</th><th></th></tr>${rows}</table>`
+           : `<p class="muted">No sales logged yet.</p>`}</div>`;
+}
+bind.history = () => {
+  document.querySelectorAll("[data-del]").forEach(b =>
+    b.addEventListener("click", async () => {
+      if (!confirm("Delete this sales entry?")) return;
+      b.disabled = true;
+      const { error } = await db.from("sales").delete().eq("id", b.dataset.del);
+      if (error) { fail(error, "delete the entry"); b.disabled = false; return; }
+      banner("Entry deleted", "ok"); refresh();
+    }));
+};
+
+function vPast(){
+  const past = state.incentives.filter(i => i.status === "archived");
+  if (!past.length) return `<h1>Past incentives</h1><div class="card empty">
+    <div class="big-emoji">🗂️</div><p class="muted">No past incentives yet. Finished incentives land here when you end them in Management.</p></div>`;
+  const cards = past.map(inc => {
+    const top = standings(inc.id)[0];
+    const winner = top && top.sales > 0 ? `${esc(top.name)} (${top.sales} sales)` : "No winner — no sales logged";
+    return `<div class="card past"><h2>${esc(inc.title)}</h2>
+      <p class="muted">${fmtDate(inc.start_date)} – ${fmtDate(inc.end_date)}</p>
+      ${inc.description ? `<p>${esc(inc.description)}</p>` : ""}
+      ${inc.prize ? `<p><b>Prize:</b> ${esc(inc.prize)}</p>` : ""}
+      <p><b>Final total:</b> ${totalFor(inc.id)} of ${inc.target} sales<br>
+      <b>Winner:</b> ${winner}</p></div>`;
+  }).join("");
+  return `<h1>Past incentives</h1>${cards}`;
+}
+
+function vTeam(){
+  const chips = state.colleagues.map(c =>
+    `<span class="chip">${esc(c.name)}<button data-remove="${c.id}" title="Remove ${esc(c.name)}">✕</button></span>`).join("");
+  return `<h1>Our team</h1><div class="card">
+    <p class="muted">${state.colleagues.length} colleagues. Removing someone also removes their sales entries.</p>
+    <div class="chiprow">${chips || '<span class="muted">No colleagues yet.</span>'}</div>
+    <label for="newName">Add a colleague</label>
+    <div class="row"><input id="newName" placeholder="First name">
+    <button class="btn" id="addColleague">Add to team</button></div></div>`;
+}
+bind.team = () => {
+  $("#addColleague").addEventListener("click", async () => {
+    const name = $("#newName").value.trim();
+    if (!name) { banner("Type a name first.", "error"); return; }
+    const { error } = await db.from("colleagues").insert({ name });
+    if (error) return fail(error, "add the colleague");
+    banner(name + " added ✓", "ok"); refresh();
+  });
+  document.querySelectorAll("[data-remove]").forEach(b =>
+    b.addEventListener("click", async () => {
+      if (!confirm("Remove " + nameOf(b.dataset.remove) + " from the team? Their sales entries will be deleted too.")) return;
+      const { error } = await db.from("colleagues").delete().eq("id", b.dataset.remove);
+      if (error) return fail(error, "remove the colleague");
+      banner("Colleague removed", "ok"); refresh();
+    }));
+};
+
+function vManagement(){
+  const inc = activeIncentive();
+  const v = inc || { title:"", description:"", prize:"", start_date:todayISO(), end_date:"", target:"", daily_target:"" };
+  return `<h1>Management</h1><div class="card">
+    <h2>${inc ? "Edit current incentive" : "Create an incentive"}</h2>
+    <label for="mTitle">Title</label>
+    <input id="mTitle" value="${esc(v.title)}" placeholder="e.g. Duracell &amp; Varta Incentive">
+    <label for="mDesc">Description</label>
+    <textarea id="mDesc" style="min-height:80px" placeholder="What are we selling? Product codes, rules…">${esc(v.description)}</textarea>
+    <label for="mPrize">Prize</label>
+    <input id="mPrize" value="${esc(v.prize)}" placeholder="e.g. £20 for top seller; store card 1st £50 / 2nd £45 / 3rd £40 / 4th £35">
+    <div class="row">
+      <div><label for="mStart">Start date</label><input id="mStart" type="date" value="${v.start_date || ""}"></div>
+      <div><label for="mEnd">End date</label><input id="mEnd" type="date" value="${v.end_date || ""}"></div>
+    </div>
+    <div class="row">
+      <div><label for="mTarget">Team sales target</label><input id="mTarget" type="number" min="0" value="${v.target}"></div>
+      <div><label for="mDaily">Daily target</label><input id="mDaily" type="number" min="0" value="${v.daily_target}"></div>
+    </div>
+    <p style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn" id="mSave">${inc ? "Save changes" : "Start incentive"}</button>
+      ${inc ? `<button class="btn danger" id="mArchive">End &amp; archive incentive</button>` : ""}
+    </p>
+    ${inc ? `<p class="muted">Ending archives “${esc(inc.title)}” into Past incentives with its final total and winner, ready for the next one.</p>` : ""}
+  </div>`;
+}
+bind.management = () => {
+  $("#mSave").addEventListener("click", async () => {
+    const title = $("#mTitle").value.trim();
+    if (!title) { banner("Give the incentive a title first.", "error"); return; }
+    const payload = {
+      title, description: $("#mDesc").value.trim(), prize: $("#mPrize").value.trim(),
+      start_date: $("#mStart").value || null, end_date: $("#mEnd").value || null,
+      target: Math.max(0, parseInt($("#mTarget").value, 10) || 0),
+      daily_target: Math.max(0, parseInt($("#mDaily").value, 10) || 0),
+      status: "active"
+    };
+    const inc = activeIncentive();
+    const { error } = inc
+      ? await db.from("incentives").update(payload).eq("id", inc.id)
+      : await db.from("incentives").insert(payload);
+    if (error) return fail(error, "save the incentive");
+    banner("Incentive saved ✓", "ok"); section = "overview"; refresh();
+  });
+  const arch = $("#mArchive");
+  if (arch) arch.addEventListener("click", async () => {
+    const inc = activeIncentive(); if (!inc) return;
+    if (!confirm("End and archive “" + inc.title + "”?")) return;
+    const { error } = await db.from("incentives").update({ status: "archived" }).eq("id", inc.id);
+    if (error) return fail(error, "archive the incentive");
+    banner("Incentive archived 🏆", "ok"); section = "past"; refresh();
+  });
+};
+
+function vExpectations(){
+  return `<h1>Expectations</h1><div class="card">
+    <p class="muted">Store expectations for the team — edit and save, everyone with the link sees the update.</p>
+    <textarea id="expText" placeholder="e.g. Every customer offered batteries at the till…">${esc(state.expectations)}</textarea>
+    <p style="margin-top:14px"><button class="btn" id="expSave">Save expectations</button></p></div>`;
+}
+bind.expectations = () => {
+  $("#expSave").addEventListener("click", async () => {
+    const { error } = await db.from("settings")
+      .upsert({ key: "expectations", value: $("#expText").value }, { onConflict: "key" });
+    if (error) return fail(error, "save expectations");
+    banner("Expectations saved ✓", "ok"); refresh();
+  });
+};
+
+function vBunny(){
+  const inc = activeIncentive();
+  if (!inc) return emptyState("Bunny Race");
+  const rows = standings(inc.id);
+  const max = Math.max(1, ...rows.map(r => r.sales));
+  const lanes = rows.map(r => {
+    const pct = 4 + (r.sales / max) * 86;
+    return `<div class="lane"><div class="who">${esc(r.name)}</div>
+      <div class="track"><span class="bunny" style="left:${pct}%">🐰</span><span class="finish">🥕</span></div>
+      <div class="score">${r.sales}</div></div>`;
+  }).join("");
+  return `<h1>Bunny Race</h1><div class="card">
+    <p class="muted">${esc(inc.title)} — first bunny to the carrot wins. Sales move your bunny.</p>
+    ${lanes}</div>`;
+}
+
+(async function init(){
+  renderNav();
+  if (typeof SUPABASE_URL === "undefined" || SUPABASE_URL.includes("PASTE_YOUR") ||
+      typeof SUPABASE_ANON_KEY === "undefined" || SUPABASE_ANON_KEY.includes("PASTE_YOUR")){
+    $("#main").innerHTML = `<h1>Nearly there</h1><div class="card empty">
+      <div class="big-emoji">🔧</div><h2>Supabase isn't connected yet</h2>
+      <p class="muted">Add your Supabase project URL and anon key in <b>config.js</b>,
+      run <b>schema.sql</b> in the Supabase SQL Editor, then reload this page.
+      Full steps are in README.md.</p></div>`;
+    return;
+  }
+  db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  try { await loadAll(); render(); }
+  catch (e) {
+    fail(e, "load the hub data");
+    $("#main").innerHTML = `<h1>Couldn't load</h1><div class="card empty">
+      <p class="muted">Check config.js has the right Supabase URL and anon key,
+      and that schema.sql has been run. Then reload.</p></div>`;
+  }
+})();
+</script>
+</body>
+</html>
